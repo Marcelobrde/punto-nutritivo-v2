@@ -1,6 +1,10 @@
 import {
+    useMemo,
     useState
 } from "react";
+
+import ReservationFilters
+    from "../components/ReservationFilters";
 
 import {
     useNavigate
@@ -82,9 +86,35 @@ function DashboardPage() {
         setMostrarFormulario
     ] = useState(false);
 
+    const [
+        busqueda,
+        setBusqueda
+    ] = useState("");
+
+    const [
+        filtroEstado,
+        setFiltroEstado
+    ] = useState("todas");
+
     const seleccionarFecha = (fecha) => {
     setFechaSeleccionada(fecha);
     setReservaSeleccionada(null);
+    };
+
+    const cambiarBusqueda = (valor) => {
+        setBusqueda(valor);
+        setReservaSeleccionada(null);
+    };
+
+    const cambiarFiltroEstado = (estado) => {
+        setFiltroEstado(estado);
+        setReservaSeleccionada(null);
+    };
+
+    const limpiarFiltros = () => {
+        setBusqueda("");
+        setFiltroEstado("todas");
+        setReservaSeleccionada(null);
     };
 
     const reservasDia =
@@ -93,6 +123,61 @@ function DashboardPage() {
                 reserva.fecha ===
                 fechaSeleccionada
         );
+
+    const reservasMostradas = useMemo(() => {
+        const texto =
+            busqueda
+                .trim()
+                .toLowerCase();
+
+        const listaBase =
+            texto !== ""
+                ? reservas
+                : reservasDia;
+
+        return listaBase.filter(
+            (reserva) => {
+                const coincideEstado =
+                    filtroEstado === "todas" ||
+                    reserva.estado ===
+                        filtroEstado;
+
+                if (!coincideEstado) {
+                    return false;
+                }
+
+                if (texto === "") {
+                    return true;
+                }
+
+                const codigo =
+                    String(
+                        reserva.codigo || ""
+                    ).toLowerCase();
+
+                const nombre =
+                    String(
+                        reserva.nombre || ""
+                    ).toLowerCase();
+
+                const dni =
+                    String(
+                        reserva.dni || ""
+                    ).toLowerCase();
+
+                return (
+                    codigo.includes(texto) ||
+                    nombre.includes(texto) ||
+                    dni.includes(texto)
+                );
+            }
+        );
+    }, [
+        reservas,
+        reservasDia,
+        busqueda,
+        filtroEstado
+    ]);
 
     const mesMostrado =
         mesActual.getMonth();
@@ -318,6 +403,14 @@ function DashboardPage() {
 
                     </div>
 
+                    <ReservationFilters
+                        busqueda={busqueda}
+                        filtroEstado={filtroEstado}
+                        onBusquedaChange={cambiarBusqueda}
+                        onFiltroChange={cambiarFiltroEstado}
+                        onLimpiar={limpiarFiltros}
+                    />
+
                     <div className="row g-4">
 
                         <div className="col-12 col-lg-8">
@@ -355,13 +448,11 @@ function DashboardPage() {
                         <div className="card-body">
 
                             <h4 className="section-title mb-3">
-
-                                Reservas del día
-
-                                {" "}
-
-                                {fechaSeleccionada}
-
+                                {
+                                    busqueda.trim() !== ""
+                                        ? "Resultados de búsqueda"
+                                        : `Reservas del día ${fechaSeleccionada}`
+                                }
                             </h4>
 
                             <p className="text-muted">
@@ -372,7 +463,7 @@ function DashboardPage() {
                             </p>
 
                             <ReservationList
-                                reservas={reservasDia}
+                                reservas={reservasMostradas}
                                 reservaSeleccionada={
                                     reservaSeleccionada
                                 }

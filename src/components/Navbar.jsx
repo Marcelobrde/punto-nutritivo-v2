@@ -45,7 +45,14 @@ function Navbar() {
                 Reservar Mesa
               </Link>
             </li>
-
+            <li className="nav-item">
+                <Link
+                    className="nav-link"
+                    to="/consultar-reserva"
+                >
+                    Consultar Reserva
+                </Link>
+            </li>
             <li className="nav-item">
               <Link className="nav-link" to="/admin/login">
                 Admin
