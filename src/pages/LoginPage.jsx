@@ -10,11 +10,8 @@ import {
 import logoHome from "../assets/logo-home.png";
 
 import {
-    adminData
-} from "../data/adminData";
-
-import {
-    iniciarSesionAdmin
+    iniciarSesionAdmin,
+    validarCredenciales
 } from "../services/authService";
 
 function LoginPage() {
@@ -37,33 +34,44 @@ function LoginPage() {
         setError
     ] = useState("");
 
-    const handleSubmit = (e) => {
+    const [
+        procesando,
+        setProcesando
+    ] = useState(false);
 
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (
-            usuario ===
-                adminData.usuario &&
-            contrasena ===
-                adminData.contrasena
-        ) {
+        setProcesando(true);
+        setError("");
 
-            setError("");
+        try {
+            const credencialesValidas =
+                await validarCredenciales(
+                    usuario,
+                    contrasena
+                );
 
-            iniciarSesionAdmin();
+            if (credencialesValidas) {
+                iniciarSesionAdmin();
 
-            navigate(
-                "/dashboard"
+                navigate(
+                    "/dashboard"
+                );
+
+                return;
+            }
+
+            setError(
+                "Usuario o contraseña incorrectos."
             );
-
-            return;
-
+        } catch {
+            setError(
+                "No fue posible validar las credenciales."
+            );
+        } finally {
+            setProcesando(false);
         }
-
-        setError(
-            "Usuario o contraseña incorrectos."
-        );
-
     };
 
     return (
@@ -123,15 +131,11 @@ function LoginPage() {
                                         <input
                                             type="text"
                                             className="form-control"
-                                            value={
-                                                usuario
+                                            value={usuario}
+                                            onChange={(e) =>
+                                                setUsuario(e.target.value)
                                             }
-                                            onChange={
-                                                (e) =>
-                                                    setUsuario(
-                                                        e.target.value
-                                                    )
-                                            }
+                                            disabled={procesando}
                                             required
                                         />
 
@@ -146,15 +150,11 @@ function LoginPage() {
                                         <input
                                             type="password"
                                             className="form-control"
-                                            value={
-                                                contrasena
+                                            value={contrasena}
+                                            onChange={(e) =>
+                                                setContrasena(e.target.value)
                                             }
-                                            onChange={
-                                                (e) =>
-                                                    setContrasena(
-                                                        e.target.value
-                                                    )
-                                            }
+                                            
                                             required
                                         />
 
@@ -177,8 +177,13 @@ function LoginPage() {
                                         <button
                                             type="submit"
                                             className="btn btn-custom"
+                                            disabled={procesando}
                                         >
-                                            Iniciar Sesión
+                                            {
+                                                procesando
+                                                    ? "Validando..."
+                                                    : "Iniciar Sesión"
+                                            }
                                         </button>
 
                                     </div>

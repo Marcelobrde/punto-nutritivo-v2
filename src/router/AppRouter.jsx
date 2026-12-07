@@ -11,9 +11,7 @@ function AppRouter() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/reservar" element={<ReservationPage />} />
-
         <Route path="/admin/login" element={<LoginPage />} />
-        <Route path="/admin/dashboard" element={<DashboardPage />} />
         <Route path="/dashboard"element={<ProtectedRoute><DashboardPage /></ProtectedRoute>}/>
       </Routes>
     </BrowserRouter>
