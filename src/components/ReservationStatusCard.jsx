@@ -84,6 +84,61 @@ function ReservationStatusCard({ reserva }) {
                         <div>{reserva.personas}</div>
                     </div>
                 </div>
+
+                {
+                    reserva.climaPrevisto ? (
+                        <div className="alert alert-info mt-4 mb-0">
+                            <h6 className="mb-2">
+                                Pronóstico registrado
+                            </h6>
+
+                            <p className="mb-1">
+                                <strong>
+                                    {
+                                        reserva
+                                            .climaPrevisto
+                                            .descripcion
+                                    }
+                                </strong>
+                            </p>
+
+                            <p className="mb-0">
+                                Temperatura mínima:
+                                {" "}
+                                {
+                                    reserva
+                                        .climaPrevisto
+                                        .temperaturaMinima
+                                }
+                                °C
+                                {" · "}
+                                Temperatura máxima:
+                                {" "}
+                                {
+                                    reserva
+                                        .climaPrevisto
+                                        .temperaturaMaxima
+                                }
+                                °C
+                                {" · "}
+                                Precipitación:
+                                {" "}
+                                {
+                                    reserva
+                                        .climaPrevisto
+                                        .probabilidadPrecipitacion
+                                }
+                                %
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="alert alert-secondary mt-4 mb-0">
+                            Esta reserva no tiene un pronóstico
+                            meteorológico registrado.
+                        </div>
+                    )
+                }
+
             </div>
         </div>
     );

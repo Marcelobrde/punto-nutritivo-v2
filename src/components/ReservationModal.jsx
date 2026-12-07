@@ -59,6 +59,53 @@ function ReservationModal({
                             {reserva.fecha}
                         </p>
 
+                        {
+                            reserva.climaPrevisto && (
+                                <div className="alert alert-info mt-3 mb-0">
+                                    <h6 className="mb-2">
+                                        Pronóstico para su visita
+                                    </h6>
+
+                                    <p className="mb-1">
+                                        <strong>
+                                            {
+                                                reserva
+                                                    .climaPrevisto
+                                                    .descripcion
+                                            }
+                                        </strong>
+                                    </p>
+
+                                    <p className="mb-0">
+                                        Temperatura:
+                                        {" "}
+                                        {
+                                            reserva
+                                                .climaPrevisto
+                                                .temperaturaMinima
+                                        }
+                                        °C a
+                                        {" "}
+                                        {
+                                            reserva
+                                                .climaPrevisto
+                                                .temperaturaMaxima
+                                        }
+                                        °C
+                                        {" · "}
+                                        Precipitación:
+                                        {" "}
+                                        {
+                                            reserva
+                                                .climaPrevisto
+                                                .probabilidadPrecipitacion
+                                        }
+                                        %
+                                    </p>
+                                </div>
+                            )
+                        }
+
                         <p>
                             <strong>Hora:</strong>
                             {" "}

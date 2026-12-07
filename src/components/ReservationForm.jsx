@@ -6,6 +6,8 @@ import {
     buscarMesaDisponible,
     generarCodigoReserva
 } from "../services/reservationService";
+import useWeather from "../hooks/useWeather";
+import WeatherCard from "./WeatherCard";
 
 function ReservationForm({
     modoAdmin = false,
@@ -43,7 +45,14 @@ function ReservationForm({
 
         });
 
-
+    const {
+        clima,
+        cargando: cargandoClima,
+        error: errorClima,
+        sinPronostico
+    } = useWeather(
+        formData.fecha
+    );
 
     const [
         mostrarModal,
@@ -192,6 +201,19 @@ function ReservationForm({
                 telefono:
                     formData.telefono,
 
+                climaPrevisto: clima
+                    ? {
+                        descripcion:
+                            clima.descripcion,
+                        temperaturaMaxima:
+                            clima.temperaturaMaxima,
+                        temperaturaMinima:
+                            clima.temperaturaMinima,
+                        probabilidadPrecipitacion:
+                            clima.probabilidadPrecipitacion
+                    }
+                    : reservaInicial.climaPrevisto || null,
+
                 fechaActualizacion:
                     new Date()
                         .toISOString()
@@ -243,8 +265,20 @@ function ReservationForm({
 
             correo: formData.correo,
 
-            telefono: formData.telefono
+            telefono: formData.telefono,
 
+            climaPrevisto: clima
+                ? {
+                    descripcion:
+                        clima.descripcion,
+                    temperaturaMaxima:
+                        clima.temperaturaMaxima,
+                    temperaturaMinima:
+                        clima.temperaturaMinima,
+                    probabilidadPrecipitacion:
+                        clima.probabilidadPrecipitacion
+                }
+                : null
         };
 
         crearReserva(
@@ -266,15 +300,26 @@ function ReservationForm({
         }
 
         setReservaConfirmada({
-
             codigo,
-
             mesa: mesaAsignada.numero,
-
             fecha: formData.fecha,
-
-            hora: formData.hora
-
+            hora: formData.hora,
+            personas: parseInt(
+                formData.personas,
+                10
+            ),
+            climaPrevisto: clima
+                ? {
+                    descripcion:
+                        clima.descripcion,
+                    temperaturaMaxima:
+                        clima.temperaturaMaxima,
+                    temperaturaMinima:
+                        clima.temperaturaMinima,
+                    probabilidadPrecipitacion:
+                        clima.probabilidadPrecipitacion
+                }
+                : null
         });
 
         setMostrarModal(true);
@@ -442,6 +487,13 @@ function ReservationForm({
 
                                     )
                                 }
+
+                                <WeatherCard
+                                    clima={clima}
+                                    cargando={cargandoClima}
+                                    error={errorClima}
+                                    sinPronostico={sinPronostico}
+                                />
 
                                 <div className="mb-3">
 
