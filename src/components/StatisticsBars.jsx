@@ -1,3 +1,5 @@
+import {memo} from "react";
+
 function StatisticsBars({
     titulo,
     datos,
@@ -93,4 +95,6 @@ function StatisticsBars({
     );
 }
 
-export default StatisticsBars;
+export default memo(
+    StatisticsBars
+);

@@ -1,4 +1,5 @@
 import {
+    useCallback,
     useMemo,
     useState
 } from "react";
@@ -96,26 +97,51 @@ function DashboardPage() {
         setFiltroEstado
     ] = useState("todas");
 
-    const seleccionarFecha = (fecha) => {
-    setFechaSeleccionada(fecha);
-    setReservaSeleccionada(null);
-    };
+    const seleccionarFecha = useCallback(
+        (fecha) => {
+            setFechaSeleccionada(fecha);
+            setReservaSeleccionada(null);
+        },
+        [
+            setFechaSeleccionada,
+            setReservaSeleccionada
+        ]
+    );
 
-    const cambiarBusqueda = (valor) => {
-        setBusqueda(valor);
-        setReservaSeleccionada(null);
-    };
+    const cambiarBusqueda = useCallback(
+        (valor) => {
+            setBusqueda(valor);
+            setReservaSeleccionada(null);
+        },
+        [
+            setBusqueda,
+            setReservaSeleccionada
+        ]
+    );
 
-    const cambiarFiltroEstado = (estado) => {
-        setFiltroEstado(estado);
-        setReservaSeleccionada(null);
-    };
+    const cambiarFiltroEstado = useCallback(
+        (estado) => {
+            setFiltroEstado(estado);
+            setReservaSeleccionada(null);
+        },
+        [
+            setFiltroEstado,
+            setReservaSeleccionada
+        ]
+    );
 
-    const limpiarFiltros = () => {
-        setBusqueda("");
-        setFiltroEstado("todas");
-        setReservaSeleccionada(null);
-    };
+    const limpiarFiltros = useCallback(
+        () => {
+            setBusqueda("");
+            setFiltroEstado("todas");
+            setReservaSeleccionada(null);
+        },
+        [
+            setBusqueda,
+            setFiltroEstado,
+            setReservaSeleccionada
+        ]
+    );
 
     const reservasDia =
         reservas.filter(

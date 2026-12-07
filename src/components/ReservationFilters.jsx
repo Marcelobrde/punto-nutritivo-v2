@@ -1,3 +1,5 @@
+import {memo} from "react";
+
 function ReservationFilters({
     busqueda,
     filtroEstado,
@@ -91,4 +93,6 @@ function ReservationFilters({
     );
 }
 
-export default ReservationFilters;
+export default memo(
+    ReservationFilters
+);

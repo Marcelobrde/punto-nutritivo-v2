@@ -1,3 +1,5 @@
+import {memo} from "react";
+
 function StatisticCard({
     titulo,
     valor,
@@ -27,4 +29,6 @@ function StatisticCard({
     );
 }
 
-export default StatisticCard;
+export default memo(
+    StatisticCard
+);

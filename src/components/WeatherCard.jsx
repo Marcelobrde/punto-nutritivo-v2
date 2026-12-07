@@ -1,3 +1,5 @@
+import {memo} from "react";
+
 function WeatherCard({
     clima,
     cargando,
@@ -94,4 +96,6 @@ function WeatherCard({
     );
 }
 
-export default WeatherCard;
+export default memo(
+    WeatherCard
+);

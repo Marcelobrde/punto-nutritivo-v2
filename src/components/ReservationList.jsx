@@ -1,3 +1,5 @@
+import {memo} from "react";
+
 function ReservationList({
     reservas,
     reservaSeleccionada,
@@ -119,4 +121,6 @@ function ReservationList({
 
 }
 
-export default ReservationList;
+export default memo(
+    ReservationList
+);

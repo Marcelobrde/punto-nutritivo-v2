@@ -1,3 +1,5 @@
+import {memo} from "react";
+
 function MonthlySummary({
     pendientes,
     cumplidas,
@@ -62,4 +64,6 @@ function MonthlySummary({
 
 }
 
-export default MonthlySummary;
+export default memo(
+    MonthlySummary
+);
