@@ -1,10 +1,10 @@
 import Navbar from "../components/Navbar";
 import { Link } from "react-router-dom";
 
-import logoHome from "../assets/logo-home.png";
-import heroImage from "../assets/hero-restaurante.jpg";
-import reservaRapida from "../assets/reserva-rapida.jpg";
-import gestionReservas from "../assets/gestion-reservas.jpg";
+import logoHome from "../assets/logo-home.webp";
+import heroImage from "../assets/hero-restaurante.webp";
+import reservaRapida from "../assets/reserva-rapida.webp";
+import gestionReservas from "../assets/gestion-reservas.webp";
 
 function Home() {
     return (

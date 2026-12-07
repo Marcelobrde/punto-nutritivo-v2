@@ -9,7 +9,7 @@ function WeatherCard({
     if (cargando) {
         return (
             <div
-                className="alert alert-info mt-3"
+                className="alert alert-info mt-3 weather-result"
                 role="status"
             >
                 Consultando pronóstico...
@@ -20,7 +20,7 @@ function WeatherCard({
     if (error) {
         return (
             <div
-                className="alert alert-warning mt-3"
+                className="alert alert-warning mt-3 weather-result"
                 role="alert"
             >
                 {error}
@@ -31,7 +31,7 @@ function WeatherCard({
     if (sinPronostico) {
         return (
             <div
-                className="alert alert-secondary mt-3"
+                className="alert alert-secondary mt-3 weather-result"
                 role="status"
             >
                 El pronóstico todavía no está
@@ -47,7 +47,7 @@ function WeatherCard({
     }
 
     return (
-        <div className="card border-success mt-3">
+        <div className="card border-success mt-3 weather-result">
             <div className="card-body">
                 <div className="d-flex align-items-center gap-3">
                     <div

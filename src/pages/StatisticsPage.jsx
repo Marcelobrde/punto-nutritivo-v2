@@ -208,7 +208,7 @@ function StatisticsPage() {
                     </button>
                 </div>
 
-                <div className="row g-3 mb-4">
+                <div className="row g-3 mb-4 statistics-result">
                     <div className="col-12 col-sm-6 col-xl">
                         <StatisticCard
                             titulo="Total de reservas"

@@ -31,7 +31,7 @@ function ReservationStatusCard({ reserva }) {
         };
 
     return (
-        <div className="card card-custom mt-4">
+        <div className="card card-custom mt-4 reservation-status-result">
             <div className="card-body p-4">
                 <div
                     className={

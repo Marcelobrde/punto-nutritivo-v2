@@ -7,7 +7,7 @@ import {
     useNavigate
 } from "react-router-dom";
 
-import logoHome from "../assets/logo-home.png";
+import logoHome from "../assets/logo-home.webp";
 
 import {
     iniciarSesionAdmin,

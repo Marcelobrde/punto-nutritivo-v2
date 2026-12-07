@@ -1,4 +1,4 @@
-import logoHome from "../assets/logo-home.png";
+import logoHome from "../assets/logo-home.webp";
 
 function ReservationModal({
     visible,
