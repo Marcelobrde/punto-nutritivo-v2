@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-
+import { useMemo, useState } from "react";
 import {
     obtenerHorariosDisponibles,
     buscarMesaDisponible,
@@ -41,10 +40,7 @@ function ReservationForm({
 
         });
 
-    const [
-        horariosDisponibles,
-        setHorariosDisponibles
-    ] = useState([]);
+
 
     const [
         mostrarModal,
@@ -56,56 +52,80 @@ function ReservationForm({
         setReservaConfirmada
     ] = useState(null);
 
-    useEffect(() => {
-
+    const horariosDisponibles = useMemo(() => {
         if (
             !formData.fecha ||
             !formData.personas
         ) {
-
-            setHorariosDisponibles([]);
-
-            return;
-
+            return [];
         }
 
-        const horarios =
-            obtenerHorariosDisponibles(
-                formData.fecha,
-                parseInt(
-                    formData.personas,
-                    10
-                ),
-                modoEdicion? reservaInicial?.id:null
-            );
-
-        setHorariosDisponibles(
-            horarios
+        return obtenerHorariosDisponibles(
+            formData.fecha,
+            parseInt(
+                formData.personas,
+                10
+            ),
+            modoEdicion
+                ? reservaInicial?.id
+                : null
         );
-
-        setFormData(prev => ({
-            ...prev,
-            hora:horarios.includes(prev.hora)?prev.hora:""
-
-        }));
-
     }, [
         formData.fecha,
-        formData.personas
+        formData.personas,
+        modoEdicion,
+        reservaInicial?.id
     ]);
 
     const handleChange = (e) => {
-
         const {
             name,
             value
         } = e.target;
 
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+        setFormData(prev => {
+            const nuevosDatos = {
+                ...prev,
+                [name]: value
+            };
 
+            if (
+                name === "fecha" ||
+                name === "personas"
+            ) {
+                if (
+                    !nuevosDatos.fecha ||
+                    !nuevosDatos.personas
+                ) {
+                    return {
+                        ...nuevosDatos,
+                        hora: ""
+                    };
+                }
+
+                const nuevosHorarios =
+                    obtenerHorariosDisponibles(
+                        nuevosDatos.fecha,
+                        parseInt(
+                            nuevosDatos.personas,
+                            10
+                        ),
+                        modoEdicion
+                            ? reservaInicial?.id
+                            : null
+                    );
+
+                if (
+                    !nuevosHorarios.includes(
+                        nuevosDatos.hora
+                    )
+                ) {
+                    nuevosDatos.hora = "";
+                }
+            }
+
+            return nuevosDatos;
+        });
     };
 
     const handleSubmit = (e) => {
@@ -275,8 +295,6 @@ function ReservationForm({
             correo: "",
             telefono: ""
         });
-
-        setHorariosDisponibles([]);
 
         setReservaConfirmada(null);
 

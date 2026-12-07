@@ -1,7 +1,12 @@
 import AppRouter from "./router/AppRouter";
+import ReservationProvider from "./context/ReservationProvider";
 
 function App() {
-  return <AppRouter />;
+    return (
+        <ReservationProvider>
+            <AppRouter />
+        </ReservationProvider>
+    );
 }
 
 export default App;

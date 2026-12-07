@@ -1,5 +1,4 @@
 import {
-    useEffect,
     useState
 } from "react";
 
@@ -74,7 +73,9 @@ function DashboardPage() {
     const [
         reservas,
         setReservas
-    ] = useState([]);
+    ] = useState(
+        () => obtenerReservas()
+    );
 
     const [
         reservaSeleccionada,
@@ -94,17 +95,10 @@ function DashboardPage() {
 
     };
 
-    useEffect(() => {
-
-        cargarReservas();
-
-    }, []);
-
-    useEffect(() => {
-
-        setReservaSeleccionada(null);
-
-    }, [fechaSeleccionada]);
+    const seleccionarFecha = (fecha) => {
+    setFechaSeleccionada(fecha);
+    setReservaSeleccionada(null);
+    };
 
     const reservasDia =
         reservas.filter(
@@ -375,7 +369,7 @@ function DashboardPage() {
                                     fechaSeleccionada
                                 }
                                 setFechaSeleccionada={
-                                    setFechaSeleccionada
+                                    seleccionarFecha
                                 }
                                 mesActual={mesActual}
                                 setMesActual={
