@@ -1,103 +1,71 @@
-# Punto Nutritivo
+# Punto Nutritivo v2
 
-Aplicación web para la reserva y gestión administrativa de mesas del restaurante Punto Nutritivo.
+Aplicación web desarrollada con React para la reserva y gestión administrativa de mesas del restaurante Punto Nutritivo.
 
-El sistema permite a los clientes consultar horarios disponibles, registrar una reserva y recibir una confirmación. También incluye un panel administrativo para gestionar las reservas mediante un calendario interactivo.
+Esta segunda versión amplía el proyecto original mediante gestión global del estado, consulta pública de reservas, búsqueda y filtros administrativos, estadísticas, integración meteorológica, autenticación administrativa mejorada, optimización de rendimiento, pruebas automatizadas y despliegue continuo.
 
----
+## Aplicación publicada
 
-## Índice
+[Punto Nutritivo v2 en Vercel](https://punto-nutritivo-v2.vercel.app/)
 
-- [Descripción](#descripción)
-- [Tecnologías utilizadas](#tecnologías-utilizadas)
-- [Funcionalidades principales](#funcionalidades-principales)
-- [Panel administrativo](#panel-administrativo)
-- [Persistencia de datos](#persistencia-de-datos)
-- [Credenciales administrativas](#credenciales-administrativas)
-- [Requisitos previos](#requisitos-previos)
-- [Instalación](#instalación)
-- [Compilación para producción](#compilación-para-producción)
-- [Rutas principales](#rutas-principales)
-- [Estructura principal del proyecto](#estructura-principal-del-proyecto)
-- [Servicios principales](#servicios-principales)
-- [Cómo probar el flujo del cliente](#cómo-probar-el-flujo-del-cliente)
-- [Cómo probar el flujo administrativo](#cómo-probar-el-flujo-administrativo)
-- [Pruebas funcionales realizadas](#pruebas-funcionales-realizadas)
-- [Pruebas de usabilidad](#pruebas-de-usabilidad)
+## Repositorio
 
-## Descripción
+[Repositorio de Punto Nutritivo v2 en GitHub](https://github.com/Marcelobrde/punto-nutritivo-v2)
 
-Punto Nutritivo busca simplificar el proceso de reserva de mesas y evitar conflictos de disponibilidad.
+## Funcionalidades públicas
 
-La aplicación está dividida en dos flujos principales:
+La aplicación permite a los clientes:
 
-### Flujo del cliente
-
-El cliente puede:
-
-- Acceder desde la página principal.
-- Seleccionar una fecha disponible.
-- Indicar la cantidad de personas.
-- Consultar los horarios disponibles.
+- Consultar la información general del restaurante.
+- Seleccionar una fecha futura para la reserva.
+- Indicar una cantidad de entre 1 y 8 personas.
+- Consultar horarios disponibles.
+- Obtener automáticamente una mesa compatible.
+- Consultar el pronóstico meteorológico para la fecha elegida.
 - Registrar sus datos personales.
 - Recibir un código de reserva.
-- Visualizar la mesa asignada.
-- Consultar la fecha, hora y duración de la reserva.
+- Visualizar la mesa, fecha, hora y clima previsto.
+- Consultar posteriormente el estado de la reserva mediante su código.
 
-### Flujo administrativo
+## Funcionalidades administrativas
 
 El administrador puede:
 
-- Iniciar sesión.
-- Visualizar las reservas en un calendario mensual.
-- Consultar el resumen de reservas del mes mostrado.
-- Revisar las reservas de un día determinado.
-- Crear nuevas reservas.
+- Iniciar y cerrar sesión.
+- Acceder a rutas protegidas.
+- Visualizar reservas en un calendario mensual.
+- Consultar un resumen mensual por estado.
+- Crear reservas desde el panel administrativo.
 - Editar reservas pendientes.
 - Marcar reservas como cumplidas.
 - Cancelar reservas.
 - Eliminar registros creados por error.
-- Cerrar sesión.
+- Buscar reservas por código, nombre o DNI.
+- Filtrar reservas por estado.
+- Consultar estadísticas generales.
+- Identificar el horario más solicitado.
+- Identificar el tamaño de grupo más frecuente.
+- Consultar la tasa de cumplimiento.
 
----
+## Credenciales de demostración
 
-## Tecnologías utilizadas
+- **Usuario:** `admin`
+- **Contraseña:** `12345`
 
-- React
-- React Router
-- Vite
-- JavaScript
-- Bootstrap
-- HTML
-- CSS
-- localStorage
-- sessionStorage
-- Figma
+El usuario y la contraseña se validan mediante hashes SHA-256 almacenados en la aplicación. Las credenciales no se conservan directamente en texto plano dentro del archivo de configuración.
 
----
+> La autenticación es una simulación académica ejecutada en el frontend. En una aplicación real, la validación debe realizarse mediante un backend seguro.
 
-## Funcionalidades principales
+## Reglas de negocio
 
-### Disponibilidad de mesas
-
-El sistema calcula los horarios disponibles teniendo en cuenta:
-
-- La fecha seleccionada.
-- La cantidad de personas.
-- La capacidad de las mesas.
-- Las reservas pendientes existentes.
-- La duración de cada reserva.
-
-### Asignación automática de mesas
-
-Las mesas se asignan según la cantidad de personas:
+### Capacidad de las mesas
 
 - De 1 a 2 personas: mesa con capacidad para 2.
 - De 3 a 4 personas: mesa con capacidad para 4.
 - De 5 a 6 personas: mesa con capacidad para 6.
 - De 7 a 8 personas: mesa con capacidad para 8.
 
-### Horarios de reserva
+### Horarios
 
 El restaurante atiende de 13:00 a 21:00.
 
@@ -111,143 +79,133 @@ Los horarios disponibles para iniciar una reserva son:
 - 18:00
 - 19:00
 
-Cada reserva tiene una duración de 2 horas.
+Cada reserva dura 2 horas. La última reserva comienza a las 19:00 y finaliza a las 21:00.
 
-La última reserva puede comenzar a las 19:00 para finalizar a las 21:00.
+### Disponibilidad
+
+El sistema calcula la disponibilidad considerando:
+
+- La fecha seleccionada.
+- La cantidad de personas.
+- La capacidad de las mesas.
+- Las reservas pendientes existentes.
+- La duración de las reservas.
+- El solapamiento de horarios.
+- La exclusión de la propia reserva durante una edición.
+
+Las reservas cumplidas y canceladas no bloquean mesas ni horarios.
 
 ### Restricción de fechas
 
-El cliente solo puede registrar reservas a partir del día siguiente.
+Las reservas pueden registrarse a partir del día siguiente. No se admiten fechas anteriores ni reservas para el mismo día.
 
-No se permiten reservas para el mismo día ni para fechas anteriores.
+### Estados
 
-### Confirmación de reserva
+Una reserva puede encontrarse en uno de estos estados:
 
-Cuando una reserva se registra correctamente, el sistema muestra:
+- `pendiente`: está activa y bloquea una mesa.
+- `cumplida`: fue atendida y permanece en el historial.
+- `cancelada`: fue anulada y permanece en el historial.
 
-- Código de reserva.
-- Mesa asignada.
-- Fecha.
-- Hora.
-- Duración.
-- Aviso de tolerancia.
+La acción **Eliminar** borra definitivamente un registro.
 
-La reserva tiene una tolerancia máxima de 30 minutos para que el cliente se presente.
+## Pronóstico meteorológico
 
-### Estados de las reservas
+La aplicación consume la API de Open-Meteo para mostrar información meteorológica de Lima:
 
-Las reservas pueden tener los siguientes estados:
+- Condición meteorológica.
+- Temperatura mínima.
+- Temperatura máxima.
+- Probabilidad de precipitación.
 
-- `pendiente`: reserva activa que bloquea una mesa y un horario.
-- `cumplida`: reserva atendida que permanece en el historial.
-- `cancelada`: reserva anulada que permanece en el historial.
+La solicitud se actualiza cuando cambia la fecha seleccionada.
 
-Las reservas cumplidas y canceladas dejan de bloquear la disponibilidad.
-
-La opción `Eliminar` borra definitivamente un registro creado por error.
-
----
-
-## Panel administrativo
-
-El panel administrativo permite visualizar y gestionar las reservas registradas.
-
-### Calendario interactivo
-
-El calendario muestra visualmente los días según el estado de sus reservas:
-
-- Verde: existen reservas pendientes.
-- Azul: todas las reservas del día están cumplidas.
-- Naranja: existen reservas canceladas y no hay pendientes.
-- Blanco: no existen reservas.
-
-Cuando un día contiene varios estados, se utiliza la siguiente prioridad visual:
-
-1. Pendiente.
-2. Cancelada.
-3. Cumplida.
-4. Sin reservas.
-
-### Resumen mensual
-
-El Dashboard muestra un resumen correspondiente únicamente al mes visible en el calendario:
-
-- Total de reservas pendientes.
-- Total de reservas cumplidas.
-- Total de reservas canceladas.
-
-### Acciones administrativas
-
-El administrador puede:
-
-- Crear una reserva.
-- Editar una reserva pendiente.
-- Marcar una reserva como cumplida.
-- Cancelar una reserva.
-- Eliminar definitivamente un registro.
-
-Las reservas cumplidas y canceladas se conservan como parte del historial administrativo.
-
----
+Si el pronóstico no está disponible o la API presenta un error, el usuario puede continuar con la reserva. El clima funciona como información complementaria y no como una condición obligatoria.
 
 ## Persistencia de datos
 
-Las reservas se almacenan en `localStorage`.
+Las reservas se guardan en `localStorage` con la clave:
 
-Esto permite que los datos permanezcan disponibles después de:
+`reservas_punto_nutritivo`
 
-- Recargar la página.
-- Cerrar y volver a abrir la aplicación.
-- Navegar entre las diferentes pantallas.
+La sesión administrativa se guarda en `sessionStorage`.
 
-La sesión administrativa utiliza `sessionStorage`.
+### Consideraciones sobre la persistencia
 
-La sesión se elimina cuando el administrador pulsa `Cerrar sesión` o cuando finaliza la sesión del navegador.
+- Los datos permanecen al recargar la página.
+- Las reservas son independientes para cada navegador y dominio.
+- Las reservas de `localhost` no se transfieren a Vercel.
+- Las reservas no se sincronizan entre dispositivos.
+- Borrar los datos del navegador elimina las reservas almacenadas.
+- Vercel publica la aplicación, pero no funciona como base de datos.
 
----
+## Gestión del estado
 
-## Credenciales administrativas
+La versión 2 utiliza:
 
-Las credenciales de demostración son:
+- `useState` para estados locales de formularios, filtros, selección y modales.
+- `useEffect` para sincronización con sistemas externos y solicitudes meteorológicas.
+- `useContext` para compartir reservas y operaciones globales.
+- `useMemo` para horarios, filtros y estadísticas derivadas.
+- `useCallback` para conservar referencias de controladores.
+- `React.memo` para evitar renderizados innecesarios.
 
-```text
-Usuario: admin
-Contraseña: 12345
-```
+También se incorporaron los hooks personalizados:
 
-Estas credenciales se encuentran en:
+- `useReservations`
+- `useWeather`
 
-```text
-src/data/adminData.js
-```
+## Optimización
 
-> Advertencia: este sistema de autenticación es exclusivamente académico y no debe utilizarse en una aplicación real de producción.
+La aplicación incluye:
 
----
+- Componentes memorizados con `React.memo`.
+- Funciones memorizadas con `useCallback`.
+- Datos derivados calculados con `useMemo`.
+- Cancelación de solicitudes meteorológicas mediante `AbortController`.
+- Recursos gráficos convertidos a WebP.
+- Reducción del tamaño de imágenes.
+- Favicon optimizado.
+- Diseño responsiveovimiento mediante `prefers-reduced-motion`.
+
+## Tecnologías utilizadas
+
+- React
+- React Router
+- Vite
+- JavaScript
+- Bootstrap
+- CSS
+- Open-Meteo API
+- Web Crypto API
+- Jest
+- React Testing Library
+- ESLint
+- GitHub Actions
+- Vercel
+- Figma
 
 ## Requisitos previos
 
-Para ejecutar el proyecto se necesita:
+Para ejecutar el proyecto localmente se necesita:
 
-- Node.js.
-- npm.
-- Un navegador web moderno.
-- Git, si se desea clonar el repositorio.
-
----
+- Node.js
+- npm
+- Git
+- Un navegador moderno
 
 ## Instalación
 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/Marcelobrde/Punto-Nutritivo.git
+git clone https://github.com/Marcelobrde/punto-nutritivo-v2.git
 ```
 
-### 2. Entrar en la carpeta del proyecto
+### 2. Entrar en la carpeta
 
 ```bash
-cd Punto-Nutritivo
+cd punto-nutritivo-v2
 ```
 
 ### 3. Instalar las dependencias
@@ -262,56 +220,130 @@ npm install
 npm run dev
 ```
 
-Después, abrir en el navegador la dirección indicada por Vite en la terminal.
+Vite mostrará en la terminal la dirección local de la aplicación.
 
-Normalmente será similar a:
+## Comandos disponibles
 
-```text
-http://localhost:5173
+### Servidor de desarrollo
+
+```bash
+npm run dev
 ```
 
----
+### Pruebas automatizadas
 
-## Compilación para producción
+```bash
+npm test
+```
 
-Para generar la versión de producción:
+### Pruebas con detalle
+
+```bash
+npm test -- --verbose
+```
+
+### Pruebas en modo observación
+
+```bash
+npm run test:watch
+```
+
+### Cobertura de pruebas
+
+```bash
+npm run test:coverage
+```
+
+### Análisis de código
+
+```bash
+npm run lint
+```
+
+### Compilación de producción
 
 ```bash
 npm run build
 ```
 
-Los archivos compilados se generan en la carpeta `dist`.
-
-Para comprobar localmente la compilación:
+### Previsualización de la compilación
 
 ```bash
 npm run preview
 ```
 
----
+## Pruebas automatizadas
+
+El proyecto utiliza Jest y React Testing Library.
+
+Actualmente se incluyen 17 pruebas distribuidas en tres suites.
+
+### `reservationService.test.js`
+
+Comprueba:
+
+- Generación del primer código de reserva.
+- Asignación de una mesa compatible.
+- Horarios disponibles sin reservas.
+- Bloqueo cuando todas las mesas compatibles están ocupadas.
+- Disponibilidad cuando queda una mesa compatible.
+- Liberación de mesas canceladas.
+- Exclusión de la propia reserva durante la edición.
+
+### `WeatherCard.test.jsx`
+
+Comprueba:
+
+- Estado de carga.
+- Mensaje de error.
+- Fecha sin pronóstico.
+- Visualización de un pronóstico.
+- Ausencia de contenido cuando no hay datos.
+
+### `authService.test.js`
+
+Comprueba:
+
+- Credenciales administrativas correctas.
+- Usuario incorrecto.
+- Contraseña incorrecta.
+- Normalización de espacios.
+- Inicio y cierre de sesión.
+
+## Integración y despliegue continuos
+
+El proyecto utiliza GitHub Actions para ejecutar automáticamente:
+
+1. Instalación de dependencias con `npm ci`.
+2. Pruebas automatizadas.
+3. Análisis del código con ESLint.
+4. Compilación de producción.
+
+El flujo se ejecuta en cada `push` y `pull request` dirigido a la rama `main`.
+
+Vercel está conectado al repositorio y despliega automáticamente la versión más reciente de la rama de producción.
+
+El archivo `vercel.json` configura las rutas de la aplicación SPA para que puedan recargarse directamente sin devolver un error 404.
 
 ## Rutas principales
 
-```text
-/             Página principal
-/reservar     Formulario público de reservas
-/admin        Inicio de sesión administrativo
-/dashboard    Panel administrativo protegido
-```
+| Ruta | Acceso | Descripción |
+|---|---|---|
+| `/` | Público | Página principal |
+| `/reservar` | Público | Registro de reservas |
+| `/consultar-reserva` | Público | Consulta mediante código |
+| `/admin/login` | Público | Inicio de sesión administrativo |
+| `/dashboard` | Protegido | Gestión administrativa |
+| `/estadisticas` | Protegido | Estadísticas de reservas |
 
-Si se intenta acceder directamente a `/dashboard` sin iniciar sesión, la aplicación redirige al login administrativo.
-
-> Verifica que las rutas anteriores coincidan exactamente con las configuradas en `AppRouter.jsx`.
-
----
+Las rutas `/dashboard` y `/estadisticas` redirigen al login cuando no existe una sesión administrativa activa.
 
 ## Estructura principal del proyecto
 
 ```text
 src/
 ├── assets/
-│   └── Imágenes y logotipos
-│
+│   └── Imágenes optimizadas en WebP
 ├── components/
 │   ├── AdminCalendar.jsx
 │   ├── AdminReservationModal.jsx
@@ -319,260 +351,104 @@ src/
 │   ├── MonthlySummary.jsx
 │   ├── Navbar.jsx
 │   ├── ProtectedRoute.jsx
+│   ├── ReservationFilters.jsx
 │   ├── ReservationForm.jsx
 │   ├── ReservationList.jsx
-│   └── ReservationModal.jsx
-│
+│   ├── ReservationModal.jsx
+│   ├── ReservationStatusCard.jsx
+│   ├── StatisticCard.jsx
+│   ├── StatisticsBars.jsx
+│   └── WeatherCard.jsx
+├── context/
+│   ├── ReservationContext.js
+│   └── ReservationProvider.jsx
 ├── data/
 │   ├── adminData.js
 │   └── mockData.js
-│
+├── hooks/
+│   ├── useReservations.js
+│   └── useWeather.js
 ├── pages/
 │   ├── DashboardPage.jsx
 │   ├── Home.jsx
 │   ├── LoginPage.jsx
-│   └── ReservationPage.jsx
-│
+│   ├── ReservationPage.jsx
+│   ├── ReservationStatusPage.jsx
+│   └── StatisticsPage.jsx
 ├── router/
 │   └── AppRouter.jsx
-│
 ├── services/
 │   ├── authService.js
 │   ├── reservationService.js
-│   └── storageService.js
-│
-└── styles/
-    └── Archivos CSS
+│   ├── storageService.js
+│   └── weatherService.js
+├── styles/
+│   └── global.css
+└── tests/
+    ├── authService.test.js
+    ├── reservationService.test.js
+    └── WeatherCard.test.jsx
 ```
 
----
+## Diseño responsive
 
-## Servicios principales
+La interfaz utiliza el sistema de rejilla mobile-first de Bootstrap y estilos propios.
 
-### reservationService.js
+Se comprobaron vistas de referencia para:
 
-Contiene la lógica relacionada con:
+- Móvil.
+- Tableta.
+- Escritorio.
 
-- Obtención de horarios disponibles.
-- Cálculo de la capacidad necesaria.
-- Comprobación de mesas ocupadas.
-- Búsqueda de una mesa disponible.
-- Generación del código de reserva.
-- Registro de nuevas reservas.
+El diseño adapta formularios, tarjetas, controles, calendario, estadísticas y botones al ancho disponible.
 
-### storageService.js
-
-Gestiona las reservas almacenadas en `localStorage`.
-
-Incluye funciones para:
-
-- Obtener todas las reservas.
-- Guardar reservas.
-- Agregar una reserva.
-- Obtener una reserva por su identificador.
-- Actualizar una reserva.
-- Cambiar el estado de una reserva.
-- Eliminar una reserva.
-
-### authService.js
-
-Gestiona la sesión administrativa mediante `sessionStorage`.
-
-Incluye funciones para:
-
-- Iniciar sesión.
-- Comprobar si el administrador está autenticado.
-- Cerrar sesión.
-
----
-
-## Cómo probar el flujo del cliente
-
-1. Abrir la página principal.
-2. Pulsar `Reservar Mesa`.
-3. Seleccionar una fecha futura.
-4. Seleccionar la cantidad de personas.
-5. Comprobar que aparecen los horarios disponibles.
-6. Elegir uno de los horarios.
-7. Completar los datos personales.
-8. Pulsar `Reservar Mesa`.
-9. Comprobar el código y la mesa asignada.
-10. Cerrar el popup de confirmación.
-11. Recargar la página.
-12. Verificar que la reserva permanece guardada.
-
----
-
-## Cómo probar el flujo administrativo
-
-1. Acceder a `/admin`.
-2. Iniciar sesión con las credenciales de demostración.
-3. Seleccionar un día del calendario.
-4. Consultar las reservas registradas.
-5. Crear una reserva administrativa.
-6. Seleccionar una reserva pendiente.
-7. Editar la reserva y guardar los cambios.
-8. Marcar una reserva como cumplida.
-9. Cancelar otra reserva.
-10. Comprobar la actualización del resumen mensual.
-11. Eliminar un registro de prueba.
-12. Pulsar `Cerrar sesión`.
-13. Intentar acceder directamente a `/dashboard`.
-14. Comprobar que la aplicación redirige al login.
-
----
-
-## Pruebas funcionales realizadas
-
-Se comprobaron los siguientes casos:
-
-- Registro satisfactorio de una reserva pública.
-- Persistencia de reservas después de recargar la página.
-- Ocultación de horarios sin mesas compatibles disponibles.
-- Asignación de mesa según la cantidad de personas.
-- Acceso administrativo con credenciales correctas.
-- Protección de la ruta del Dashboard.
-- Creación de reservas desde el panel administrativo.
-- Edición de reservas pendientes.
-- Cambio de estado a cumplida.
-- Cancelación con conservación del historial.
-- Eliminación definitiva de un registro.
-- Cierre de sesión administrativo.
-
----
-
-## Pruebas de usabilidad
-
-Se creó un prototipo interactivo en Figma para representar los recorridos exitosos del cliente y del administrador.
-
-Las pruebas de usabilidad incluidas en la documentación son simuladas con fines académicos.
-
-Las métricas evaluadas incluyen:
-
-- Tasa de éxito.
-- Tiempo promedio.
-- Claridad de navegación.
-- Comprensión de los estados.
-- Facilidad para registrar reservas.
-- Facilidad para gestionar reservas.
-- Satisfacción general.
-
-Entre las principales mejoras aplicadas se encuentran:
-
-- Mayor contraste para el día seleccionado en el calendario.
-- Uso del texto `Cerrar sesión` en lugar de una X.
-- Reutilización automática de la fecha seleccionada en el calendario.
-- Simplificación del formulario administrativo.
-- Diferenciación entre cancelar y eliminar.
-- Confirmación visual con código y mesa asignada.
-- Conservación del historial de reservas.
-
----
-
-## Diseño UX/UI
-
-El proceso de diseño incluyó:
-
-- Wireframes del flujo del cliente.
-- Wireframes del flujo administrativo.
-- Prototipo interactivo de alta fidelidad.
-- Componentes visuales reutilizables.
-- Microinteracciones.
-- Modales y overlays.
-- Estados visuales del calendario.
-- Paleta relacionada con alimentación saludable.
-
-### Organización del archivo de Figma
-
-Debido a las limitaciones del plan gratuito de Figma, el archivo se organizó en tres páginas:
+## Flujo de CI/CD
 
 ```text
-01 - Wireframes
-02 - Prototipo
-03 - Componentes
+Cambio local
+    ↓
+Commit y push
+    ↓
+GitHub Actions
+    ↓
+Pruebas, lint y build
+    ↓
+Despliegue automático en Vercel
 ```
-
-### Paleta principal
-
-```text
-Verde principal:    #2E7D32
-Verde secundario:   #A5D6A7
-Fondo:              #F1F8E9
-Texto principal:    #2D2D2D
-Cumplida:           #1976D2
-Cancelada:          #F9A825
-Acción destructiva: #C62828
-```
-
-### Enlace de Figma
-
-```text
-https://www.figma.com/design/s5Dpa54wKBT6M2ElXG7wFR/Restaurante-Punto-Nutritivo?m=auto&t=KvHcBsXR4semko8m-1
-```
-
----
-
-## Repositorio
-
-```text
-https://github.com/Marcelobrde/Punto-Nutritivo
-```
-
----
 
 ## Limitaciones
 
-Esta aplicación es un prototipo funcional académico.
+Punto Nutritivo v2 es un prototipo académico.
 
 Actualmente:
 
-- No utiliza una base de datos real.
-- No dispone de backend.
-- No envía correos electrónicos ni mensajes SMS reales.
-- La autenticación administrativa es local.
-- Los datos se almacenan solamente en el navegador.
-- No permite sincronización entre dispositivos.
-- No está preparada para múltiples administradores simultáneos.
-- El acceso administrativo no utiliza cifrado ni tokens seguros.
-- Las pruebas de usabilidad documentadas son simuladas.
-
----
+- No utiliza backend.
+- No utiliza una base de datos centralizada.
+- Las reservas se guardan localmente en cada navegador.
+- No existe sincronización entre dispositivos.
+- No envía correos electrónicos ni mensajes SMS.
+- La autenticación administrativa se ejecuta en el frontend.
+- La aplicación dispone de un único administrador.
+- El pronóstico depende de la disponibilidad de Open-Meteo.
+- Los hashes incluidos en el frontend no sustituyen una autenticación segura de servidor.
 
 ## Mejoras futuras
 
-- Implementar una API y una base de datos.
-- Añadir autenticación segura y gestión de roles.
+- Incorporar backend y base de datos.
+- Sincronizar reservas entre dispositivos.
+- Añadir autenticación segura basada en servidor.
+- Incorporar roles administrativos.
 - Enviar confirmaciones reales por correo o SMS.
-- Incorporar recuperación segura de contraseña.
-- Añadir pruebas automatizadas.
-- Mejorar la accesibilidad mediante teclado, ARIA y criterios WCAG.
-- Adaptar y validar completamente la experiencia móvil.
-- Permitir gestión multiusuario en tiempo real.
+- Añadir recuperación segura de contraseña.
+- Exportar reportes administrativos.
 - Incorporar un plano visual de las mesas.
-- Añadir búsqueda y filtros de reservas.
-- Permitir exportar reportes mensuales.
-
----
-
-## Accesibilidad futura
-
-Como mejora futura, se propone:
-
-- Permitir usar toda la aplicación mediante teclado.
-- Mantener visible el foco al recorrer botones y campos.
-- Añadir mensajes comprensibles para lectores de pantalla.
-- Revisar el contraste de colores.
-- Aplicar las recomendaciones internacionales WCAG.
-
----
+- Ampliar la cobertura de pruebas.
+- Añadir pruebas end-to-end.
+- Implementar monitorización centralizada de errores.
 
 ## Autor
 
-```text
 Marcelo Briceño Delgado
-```
-
----
 
 ## Propósito académico
 
@@ -580,20 +456,17 @@ Proyecto desarrollado con fines académicos para demostrar conocimientos de:
 
 - Diseño de interfaces.
 - Experiencia de usuario.
-- Prototipado en Figma.
 - Desarrollo con React.
-- Gestión de estado.
 - Componentes reutilizables.
-- Persistencia local.
-- Enrutamiento.
-- Rutas protegidas.
-- Pruebas funcionales.
-- Pruebas de usabilidad.
-
----
+- Hooks de React.
+- Gestión global del estado.
+- Consumo de APIs.
+- Optimización de rendimiento.
+- Pruebas automatizadas.
+- Integración continua.
+- Despliegue continuo.
+- Diseño responsive.
 
 ## Licencia
 
-Este proyecto fue desarrollado con fines educativos.
-
-No está autorizado para uso comercial sin la revisión y autorización de sus autores.
+Proyecto desarrollado con fines educativos. No está autorizado para uso comercial sin la revisión y autorización de sus autores.
