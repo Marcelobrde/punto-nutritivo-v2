@@ -393,13 +393,27 @@ function DashboardPage() {
                             Dashboard Administrativo
                         </h1>
 
-                        <button
-                            type="button"
-                            className="btn btn-outline-danger"
-                            onClick={cerrarSesion}
-                        >
-                            Cerrar sesión
-                        </button>
+                        <div className="d-flex flex-wrap gap-2">
+                            <button
+                                type="button"
+                                className="btn btn-outline-success"
+                                onClick={() =>
+                                    navigate(
+                                        "/estadisticas"
+                                    )
+                                }
+                            >
+                                Ver estadísticas
+                            </button>
+
+                            <button
+                                type="button"
+                                className="btn btn-outline-danger"
+                                onClick={cerrarSesion}
+                            >
+                                Cerrar sesión
+                            </button>
+                        </div>
 
                     </div>
 

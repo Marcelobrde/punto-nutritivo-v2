@@ -5,6 +5,7 @@ import LoginPage from "../pages/LoginPage";
 import DashboardPage from "../pages/DashboardPage";
 import ProtectedRoute from "../components/ProtectedRoute";
 import ReservationStatusPage from "../pages/ReservationStatusPage";
+import StatisticsPage from "../pages/StatisticsPage";
 
 function AppRouter() {
   return (
@@ -14,6 +15,7 @@ function AppRouter() {
         <Route path="/reservar" element={<ReservationPage />} />
         <Route path="/consultar-reserva" element={<ReservationStatusPage />}/>
         <Route path="/admin/login" element={<LoginPage />} />
+        <Route path="/estadisticas" element={<ProtectedRoute><StatisticsPage /></ProtectedRoute>}/>
         <Route path="/dashboard"element={<ProtectedRoute><DashboardPage /></ProtectedRoute>}/>
       </Routes>
     </BrowserRouter>
