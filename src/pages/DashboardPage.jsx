@@ -12,16 +12,18 @@ import ReservationList from "../components/ReservationList";
 import AdminReservationModal from "../components/AdminReservationModal";
 import {cerrarSesionAdmin} from "../services/authService";
 import EditReservationModal from "../components/EditReservationModal";
+import useReservations from "../hooks/useReservations";
 
-import {
-    obtenerReservas,
-    cambiarEstadoReserva,
-    eliminarReserva
-} from "../services/storageService";
 
 function DashboardPage() {
 
     const navigate = useNavigate();
+
+        const {
+            reservas,
+            cambiarEstado,
+            borrarReserva,
+        } = useReservations();
 
     const hoy = new Date();
 
@@ -71,13 +73,6 @@ function DashboardPage() {
     );
 
     const [
-        reservas,
-        setReservas
-    ] = useState(
-        () => obtenerReservas()
-    );
-
-    const [
         reservaSeleccionada,
         setReservaSeleccionada
     ] = useState(null);
@@ -86,14 +81,6 @@ function DashboardPage() {
         mostrarFormulario,
         setMostrarFormulario
     ] = useState(false);
-
-    const cargarReservas = () => {
-
-        setReservas(
-            obtenerReservas()
-        );
-
-    };
 
     const seleccionarFecha = (fecha) => {
     setFechaSeleccionada(fecha);
@@ -156,7 +143,7 @@ function DashboardPage() {
         cerrarSesionAdmin();
 
         navigate(
-            "/admin/login   "
+            "/admin/login"
         );
 
     };
@@ -167,23 +154,13 @@ function DashboardPage() {
     };
 
     const cerrarFormulario = () => {
-
         setMostrarFormulario(false);
-
-        cargarReservas();
-
         setReservaSeleccionada(null);
-
     };
 
     const reservaCreada = () => {
-
         setMostrarFormulario(false);
-
-        cargarReservas();
-
         setReservaSeleccionada(null);
-
     };
 
     const marcarCumplida = () => {
@@ -199,15 +176,11 @@ function DashboardPage() {
             return;
         }
 
-        cambiarEstadoReserva(
+        cambiarEstado(
             reservaSeleccionada.id,
             "cumplida"
         );
-
-        cargarReservas();
-
         setReservaSeleccionada(null);
-
     };
 
     const abrirEdicion = () => {
@@ -235,11 +208,7 @@ function DashboardPage() {
     const reservaActualizada = (
         reserva
     ) => {
-
         setMostrarEdicion(false);
-
-        cargarReservas();
-
         setFechaSeleccionada(
             reserva.fecha
         );
@@ -287,19 +256,14 @@ function DashboardPage() {
             return;
         }
 
-        cambiarEstadoReserva(
+        cambiarEstado(
             reservaSeleccionada.id,
             "cancelada"
         );
-
-        cargarReservas();
-
         setReservaSeleccionada(null);
-
     };
 
-    const borrarReserva = () => {
-
+    const confirmarEliminacion = () => {
         if (!reservaSeleccionada) {
             return;
         }
@@ -313,16 +277,11 @@ function DashboardPage() {
             return;
         }
 
-        eliminarReserva(
+        borrarReserva(
             reservaSeleccionada.id
         );
 
-        cargarReservas();
-
-        setReservaSeleccionada(
-            null
-        );
-
+        setReservaSeleccionada(null);
     };
 
     const puedeModificar =
@@ -510,7 +469,7 @@ function DashboardPage() {
                                         !reservaSeleccionada
                                     }
                                     onClick={
-                                        borrarReserva
+                                        confirmarEliminacion
                                     }
                                 >
                                     Eliminar

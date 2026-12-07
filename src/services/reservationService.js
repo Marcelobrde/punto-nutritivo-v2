@@ -2,7 +2,6 @@ import { mesas } from "../data/mockData";
 
 import {
     obtenerReservas,
-    agregarReserva
 } from "./storageService";
 
 const HORARIOS = [
@@ -169,15 +168,5 @@ export function generarCodigoReserva() {
     return `RES-${numero
         .toString()
         .padStart(4, "0")}`;
-
-}
-
-export function registrarReserva(
-    datosReserva
-) {
-
-    agregarReserva(
-        datosReserva
-    );
 
 }

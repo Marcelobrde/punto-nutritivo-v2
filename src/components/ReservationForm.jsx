@@ -1,13 +1,11 @@
 import { useMemo, useState } from "react";
+import useReservations from "../hooks/useReservations";
+import ReservationModal from "./ReservationModal";
 import {
     obtenerHorariosDisponibles,
     buscarMesaDisponible,
-    generarCodigoReserva,
-    registrarReserva,
+    generarCodigoReserva
 } from "../services/reservationService";
-
-import {actualizarReserva} from "../services/storageService";
-import ReservationModal from "./ReservationModal";
 
 function ReservationForm({
     modoAdmin = false,
@@ -17,6 +15,11 @@ function ReservationForm({
     reservaInicial = null,
     onReservaActualizada
 }) {
+
+    const {
+        crearReserva,
+        editarReserva
+    } = useReservations();
 
     const manana = new Date();
 
@@ -195,18 +198,14 @@ function ReservationForm({
 
             };
 
-            actualizarReserva(
+            editarReserva(
                 reservaActualizada
             );
 
-            if (
-                onReservaActualizada
-            ) {
-
+            if (onReservaActualizada) {
                 onReservaActualizada(
                     reservaActualizada
                 );
-
             }
 
             return;
@@ -248,7 +247,7 @@ function ReservationForm({
 
         };
 
-        registrarReserva(
+        crearReserva(
             nuevaReserva
         );
 
