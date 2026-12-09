@@ -4,7 +4,7 @@ import {
 
 import {
     adminEstaAutenticado
-} from "../services/authService";
+} from "../../services/authService";
 
 function ProtectedRoute({
     children

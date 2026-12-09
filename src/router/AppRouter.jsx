@@ -3,7 +3,7 @@ import Home from "../pages/Home";
 import ReservationPage from "../pages/ReservationPage";
 import LoginPage from "../pages/LoginPage";
 import DashboardPage from "../pages/DashboardPage";
-import ProtectedRoute from "../components/ProtectedRoute";
+import ProtectedRoute from "../components/admin/ProtectedRoute";
 import ReservationStatusPage from "../pages/ReservationStatusPage";
 import StatisticsPage from "../pages/StatisticsPage";
 

@@ -155,6 +155,40 @@ También se incorporaron los hooks personalizados:
 - `useReservations`
 - `useWeather`
 
+## Arquitectura y componentes escalables
+
+El proyecto utiliza una estructura híbrida que combina la organización por tipo de archivo con la agrupación de componentes por funcionalidad.
+
+Los componentes se encuentran organizados en cuatro áreas principales:
+
+- `admin`: calendario, filtros, listados, resúmenes y modales administrativos.
+- `reservations`: formulario, disponibilidad, datos personales, confirmación y consulta de reservas.
+- `statistics`: tarjetas y barras reutilizables para la presentación de métricas.
+- `weather`: presentación de los estados del pronóstico meteorológico.
+
+`ReservationForm` actúa como componente coordinador. Mantiene el estado y la lógica principal, pero delega la presentación en componentes especializados:
+
+- `ReservationAvailability`: muestra la disponibilidad y los horarios.
+- `ReservationDetailsFields`: representa la fecha, el pronóstico, la cantidad de personas y la hora.
+- `CustomerFields`: representa los datos personales.
+- `ReservationSubmit`: muestra el botón de envío y la información de tolerancia.
+- `ReservationModal`: presenta la confirmación de una reserva pública.
+
+Esta separación reduce la duplicación, facilita la lectura del código y permite modificar cada sección con menor impacto sobre el resto del formulario.
+
+La arquitectura también separa:
+
+- Páginas.
+- Componentes.
+- Contexto global.
+- Hooks personalizados.
+- Servicios.
+- Datos estáticos.
+- Utilidades.
+- Pruebas automatizadas.
+
+Los hooks `useReservations` y `useWeather` encapsulan lógica reutilizable. `ReservationProvider` centraliza las operaciones globales de las reservas, mientras que los servicios aíslan la persistencia, la autenticación, las reglas de disponibilidad y el consumo de la API meteorológica.
+
 ## Optimización
 
 La aplicación incluye:
@@ -166,7 +200,12 @@ La aplicación incluye:
 - Recursos gráficos convertidos a WebP.
 - Reducción del tamaño de imágenes.
 - Favicon optimizado.
-- Diseño responsiveovimiento mediante `prefers-reduced-motion`.
+- Diseño responsive con Bootstrap.
+- Preferencia de reducción de movimiento mediante `prefers-reduced-motion`.
+- Cálculo de la fecha mínima mediante valores locales para evitar desfases causados por la conversión a UTC.
+- Conservación de la fecha original al editar reservas antiguas.
+- Centralización de la transformación del pronóstico almacenado.
+- División del formulario de reservas en componentes especializados.
 
 ## Tecnologías utilizadas
 
@@ -276,7 +315,7 @@ npm run preview
 
 El proyecto utiliza Jest y React Testing Library.
 
-Actualmente se incluyen 17 pruebas distribuidas en tres suites.
+Actualmente se incluyen 23 pruebas distribuidas en cinco suites.
 
 ### `reservationService.test.js`
 
@@ -309,6 +348,24 @@ Comprueba:
 - Contraseña incorrecta.
 - Normalización de espacios.
 - Inicio y cierre de sesión.
+
+### `dateUtils.test.js`
+
+Comprueba:
+
+- Formateo de fechas utilizando los valores de la zona horaria local.
+- Conservación del día local durante las últimas horas del día.
+- Uso de dos dígitos para el mes y el día.
+- Prevención del desfase de fecha generado por la conversión a UTC.
+
+### `reservationFormUtils.test.js`
+
+Comprueba:
+
+- Transformación del pronóstico al formato almacenado en una reserva.
+- Devolución de `null` cuando no existe un pronóstico.
+- Conservación del pronóstico anterior durante una edición.
+- Sustitución del pronóstico anterior cuando existe información meteorológica nueva.
 
 ## Integración y despliegue continuos
 
@@ -343,31 +400,50 @@ Las rutas `/dashboard` y `/estadisticas` redirigen al login cuando no existe una
 ```text
 src/
 ├── assets/
-│   └── Imágenes optimizadas en WebP
+│   └── Imágenes y recursos optimizados
+│
 ├── components/
-│   ├── AdminCalendar.jsx
-│   ├── AdminReservationModal.jsx
-│   ├── EditReservationModal.jsx
-│   ├── MonthlySummary.jsx
-│   ├── Navbar.jsx
-│   ├── ProtectedRoute.jsx
-│   ├── ReservationFilters.jsx
-│   ├── ReservationForm.jsx
-│   ├── ReservationList.jsx
-│   ├── ReservationModal.jsx
-│   ├── ReservationStatusCard.jsx
-│   ├── StatisticCard.jsx
-│   ├── StatisticsBars.jsx
-│   └── WeatherCard.jsx
+│   ├── admin/
+│   │   ├── AdminCalendar.jsx
+│   │   ├── AdminReservationModal.jsx
+│   │   ├── EditReservationModal.jsx
+│   │   ├── MonthlySummary.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   ├── ReservationFilters.jsx
+│   │   └── ReservationList.jsx
+│   │
+│   ├── reservations/
+│   │   ├── utils/
+│   │   │   └── reservationFormUtils.js
+│   │   ├── CustomerFields.jsx
+│   │   ├── ReservationAvailability.jsx
+│   │   ├── ReservationDetailsFields.jsx
+│   │   ├── ReservationForm.jsx
+│   │   ├── ReservationModal.jsx
+│   │   ├── ReservationStatusCard.jsx
+│   │   └── ReservationSubmit.jsx
+│   │
+│   ├── statistics/
+│   │   ├── StatisticCard.jsx
+│   │   └── StatisticsBars.jsx
+│   │
+│   ├── weather/
+│   │   └── WeatherCard.jsx
+│   │
+│   └── Navbar.jsx
+│
 ├── context/
-│   ├── ReservationContext.js
+│   ├── ReservationContext.jsx
 │   └── ReservationProvider.jsx
+│
 ├── data/
 │   ├── adminData.js
 │   └── mockData.js
+│
 ├── hooks/
 │   ├── useReservations.js
 │   └── useWeather.js
+│
 ├── pages/
 │   ├── DashboardPage.jsx
 │   ├── Home.jsx
@@ -375,19 +451,31 @@ src/
 │   ├── ReservationPage.jsx
 │   ├── ReservationStatusPage.jsx
 │   └── StatisticsPage.jsx
+│
 ├── router/
 │   └── AppRouter.jsx
+│
 ├── services/
 │   ├── authService.js
 │   ├── reservationService.js
 │   ├── storageService.js
 │   └── weatherService.js
+│
 ├── styles/
 │   └── global.css
-└── tests/
-    ├── authService.test.js
-    ├── reservationService.test.js
-    └── WeatherCard.test.jsx
+│
+├── tests/
+│   ├── authService.test.js
+│   ├── dateUtils.test.js
+│   ├── reservationFormUtils.test.js
+│   ├── reservationService.test.js
+│   └── WeatherCard.test.jsx
+│
+├── utils/
+│   └── dateUtils.js
+│
+├── App.jsx
+└── main.jsx
 ```
 
 ## Diseño responsive
@@ -442,7 +530,7 @@ Actualmente:
 - Añadir recuperación segura de contraseña.
 - Exportar reportes administrativos.
 - Incorporar un plano visual de las mesas.
-- Ampliar la cobertura de pruebas.
+- Ampliar las pruebas de componentes, contexto y flujos administrativos.
 - Añadir pruebas end-to-end.
 - Implementar monitorización centralizada de errores.
 

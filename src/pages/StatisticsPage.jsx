@@ -10,10 +10,10 @@ import useReservations
     from "../hooks/useReservations";
 
 import StatisticCard
-    from "../components/StatisticCard";
+    from "../components/statistics/StatisticCard";
 
 import StatisticsBars
-    from "../components/StatisticsBars";
+    from "../components/statistics/StatisticsBars";
 
 function StatisticsPage() {
     const navigate = useNavigate();

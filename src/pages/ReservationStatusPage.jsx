@@ -3,8 +3,7 @@ import {
 } from "react";
 
 import Navbar from "../components/Navbar";
-import ReservationStatusCard
-    from "../components/ReservationStatusCard";
+import ReservationStatusCard from "../components/reservations/ReservationStatusCard";
 
 import useReservations
     from "../hooks/useReservations";

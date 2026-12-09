@@ -1,4 +1,4 @@
-import ReservationForm from "./ReservationForm";
+import ReservationForm from "../reservations/ReservationForm";
 
 function AdminReservationModal({
     visible,

@@ -4,19 +4,15 @@ import {
     useState
 } from "react";
 
-import ReservationFilters
-    from "../components/ReservationFilters";
-
-import {
-    useNavigate
-} from "react-router-dom";
-
-import AdminCalendar from "../components/AdminCalendar";
-import MonthlySummary from "../components/MonthlySummary";
-import ReservationList from "../components/ReservationList";
-import AdminReservationModal from "../components/AdminReservationModal";
+import {useNavigate} from "react-router-dom";
 import {cerrarSesionAdmin} from "../services/authService";
-import EditReservationModal from "../components/EditReservationModal";
+
+import AdminCalendar from "../components/admin/AdminCalendar";
+import AdminReservationModal from "../components/admin/AdminReservationModal";
+import EditReservationModal from "../components/admin/EditReservationModal";
+import MonthlySummary from "../components/admin/MonthlySummary";
+import ReservationFilters from "../components/admin/ReservationFilters";
+import ReservationList from "../components/admin/ReservationList";
 import useReservations from "../hooks/useReservations";
 
 
