@@ -12,6 +12,7 @@ import ReservationAvailability from "./ReservationAvailability";
 import ReservationDetailsFields from "./ReservationDetailsFields";
 import CustomerFields from "./CustomerFields";
 import ReservationSubmit from "./ReservationSubmit";
+import { crearClimaPrevisto } from "./utils/reservationFormUtils";
 
 function ReservationForm({
     modoAdmin = false,
@@ -207,18 +208,10 @@ function ReservationForm({
                 telefono:
                     formData.telefono,
 
-                climaPrevisto: clima
-                    ? {
-                        descripcion:
-                            clima.descripcion,
-                        temperaturaMaxima:
-                            clima.temperaturaMaxima,
-                        temperaturaMinima:
-                            clima.temperaturaMinima,
-                        probabilidadPrecipitacion:
-                            clima.probabilidadPrecipitacion
-                    }
-                    : reservaInicial.climaPrevisto || null,
+                climaPrevisto: crearClimaPrevisto(
+                    clima,
+                    reservaInicial.climaPrevisto || null
+                ),
 
                 fechaActualizacion:
                     new Date()
@@ -273,18 +266,9 @@ function ReservationForm({
 
             telefono: formData.telefono,
 
-            climaPrevisto: clima
-                ? {
-                    descripcion:
-                        clima.descripcion,
-                    temperaturaMaxima:
-                        clima.temperaturaMaxima,
-                    temperaturaMinima:
-                        clima.temperaturaMinima,
-                    probabilidadPrecipitacion:
-                        clima.probabilidadPrecipitacion
-                }
-                : null
+            climaPrevisto: crearClimaPrevisto(
+                clima
+            )
         };
 
         crearReserva(
@@ -314,18 +298,9 @@ function ReservationForm({
                 formData.personas,
                 10
             ),
-            climaPrevisto: clima
-                ? {
-                    descripcion:
-                        clima.descripcion,
-                    temperaturaMaxima:
-                        clima.temperaturaMaxima,
-                    temperaturaMinima:
-                        clima.temperaturaMinima,
-                    probabilidadPrecipitacion:
-                        clima.probabilidadPrecipitacion
-                }
-                : null
+            climaPrevisto: crearClimaPrevisto(
+                clima
+            )
         });
 
         setMostrarModal(true);
