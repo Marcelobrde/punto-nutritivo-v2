@@ -7,9 +7,9 @@ import {
     generarCodigoReserva
 } from "../../services/reservationService";
 import useWeather from "../../hooks/useWeather";
-import WeatherCard from "../weather/WeatherCard";
 import {obtenerFechaManana} from "../../utils/dateUtils";
 import ReservationAvailability from "./ReservationAvailability";
+import ReservationDetailsFields from "./ReservationDetailsFields";
 
 function ReservationForm({
     modoAdmin = false,
@@ -370,150 +370,26 @@ function ReservationForm({
 
                             <form onSubmit={handleSubmit}>
 
-                                <h5 className="mb-3">
-                                    Datos de la Reserva
-                                </h5>
-
-                                {
-                                    modoAdmin && !modoEdicion ? (
-
-                                        <div className="alert alert-reserva mb-3">
-
-                                            Fecha seleccionada:
-
-                                            {" "}
-
-                                            <strong>
-                                                {formData.fecha}
-                                            </strong>
-
-                                        </div>
-
-                                    ) : (
-
-                                        <div className="mb-3">
-
-                                            <label className="form-label">
-                                                Fecha
-                                            </label>
-
-                                            <input
-                                                type="date"
-                                                className="form-control"
-                                                name="fecha"
-                                                value={formData.fecha}
-                                                onChange={handleChange}
-                                                min={fechaMinimaFormulario}
-                                                required
-                                            />
-
-                                        </div>
-
-                                    )
-                                }
-
-                                <WeatherCard
+                                <ReservationDetailsFields
+                                    formData={formData}
+                                    onChange={handleChange}
+                                    fechaMinima={
+                                        fechaMinimaFormulario
+                                    }
+                                    modoAdmin={modoAdmin}
+                                    modoEdicion={modoEdicion}
+                                    horariosDisponibles={
+                                        horariosDisponibles
+                                    }
                                     clima={clima}
-                                    cargando={cargandoClima}
-                                    error={errorClima}
-                                    sinPronostico={sinPronostico}
+                                    cargandoClima={
+                                        cargandoClima
+                                    }
+                                    errorClima={errorClima}
+                                    sinPronostico={
+                                        sinPronostico
+                                    }
                                 />
-
-                                <div className="mb-3">
-
-                                    <label className="form-label">
-                                        Cantidad de Personas
-                                    </label>
-
-                                    <select
-                                        className="form-select"
-                                        name="personas"
-                                        value={formData.personas}
-                                        onChange={handleChange}
-                                        required
-                                    >
-
-                                        <option value="">
-                                            Seleccione cantidad
-                                        </option>
-
-                                        <option value="1">
-                                            1 persona
-                                        </option>
-
-                                        <option value="2">
-                                            2 personas
-                                        </option>
-
-                                        <option value="3">
-                                            3 personas
-                                        </option>
-
-                                        <option value="4">
-                                            4 personas
-                                        </option>
-
-                                        <option value="5">
-                                            5 personas
-                                        </option>
-
-                                        <option value="6">
-                                            6 personas
-                                        </option>
-
-                                        <option value="7">
-                                            7 personas
-                                        </option>
-
-                                        <option value="8">
-                                            8 personas
-                                        </option>
-
-                                    </select>
-
-                                </div>
-
-                                <div className="mb-4">
-
-                                    <label className="form-label">
-                                        Hora
-                                    </label>
-
-                                    <select
-                                        className="form-select"
-                                        name="hora"
-                                        value={formData.hora}
-                                        onChange={handleChange}
-                                        disabled={
-                                            !formData.fecha ||
-                                            !formData.personas ||
-                                            horariosDisponibles.length === 0
-                                        }
-                                        required
-                                    >
-
-                                        <option value="">
-                                            Seleccione horario
-                                        </option>
-
-                                        {
-                                            horariosDisponibles.map(
-                                                horario => (
-
-                                                    <option
-                                                        key={horario}
-                                                        value={horario}
-                                                    >
-                                                        {horario}
-                                                    </option>
-
-                                                )
-                                            )
-                                        }
-
-                                    </select>
-
-                                </div>
 
                                 <h5 className="mb-3">
                                     Datos Personales
