@@ -11,6 +11,7 @@ import {obtenerFechaManana} from "../../utils/dateUtils";
 import ReservationAvailability from "./ReservationAvailability";
 import ReservationDetailsFields from "./ReservationDetailsFields";
 import CustomerFields from "./CustomerFields";
+import ReservationSubmit from "./ReservationSubmit";
 
 function ReservationForm({
     modoAdmin = false,
@@ -396,39 +397,13 @@ function ReservationForm({
                                     onChange={handleChange}
                                 />
 
-                                <div className="d-grid">
-
-                                    <button
-                                        type="submit"
-                                        className="btn btn-custom btn-lg"
-                                        disabled={
-                                            horariosDisponibles.length === 0
-                                        }
-                                    >
-                                        {
-                                            modoEdicion? "Guardar cambios":
-                                            modoAdmin? "Registrar Reserva": "Reservar Mesa"
-                                        }
-                                    </button>
-
-                                </div>
-
-                                {
-                                    !modoAdmin && (
-
-                                        <small className="d-block text-muted mt-3">
-
-                                            Las reservas tienen una duración de
-                                            2 horas. Existe una tolerancia máxima
-                                            de 30 minutos para presentarse.
-                                            Transcurrido ese periodo la reserva
-                                            podrá cancelarse.
-
-                                        </small>
-
-                                    )
-                                }
-
+                                <ReservationSubmit
+                                    modoAdmin={modoAdmin}
+                                    modoEdicion={modoEdicion}
+                                    deshabilitado={
+                                        horariosDisponibles.length === 0
+                                    }
+                                />
                             </form>
 
                         </div>
