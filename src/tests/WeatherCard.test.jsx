@@ -4,7 +4,7 @@ import {
 } from "@testing-library/react";
 
 import WeatherCard
-    from "../components/WeatherCard";
+    from "../components/weather/WeatherCard";
 
 describe(
     "WeatherCard",

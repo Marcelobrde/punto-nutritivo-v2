@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
-import useReservations from "../hooks/useReservations";
+import useReservations from "../../hooks/useReservations";
 import ReservationModal from "./ReservationModal";
 import {
     obtenerHorariosDisponibles,
     buscarMesaDisponible,
     generarCodigoReserva
-} from "../services/reservationService";
-import useWeather from "../hooks/useWeather";
-import WeatherCard from "./WeatherCard";
+} from "../../services/reservationService";
+import useWeather from "../../hooks/useWeather";
+import WeatherCard from "../weather/WeatherCard";
+import {obtenerFechaManana} from "../../utils/dateUtils";
 
 function ReservationForm({
     modoAdmin = false,
@@ -23,14 +24,16 @@ function ReservationForm({
         editarReserva
     } = useReservations();
 
-    const manana = new Date();
-
-    manana.setDate(
-        manana.getDate() + 1
-    );
-
     const fechaMinima =
-        manana.toISOString().split("T")[0];
+        obtenerFechaManana();
+
+    const fechaMinimaFormulario =
+        modoEdicion &&
+        reservaInicial?.fecha &&
+        reservaInicial.fecha <
+            fechaMinima
+            ? reservaInicial.fecha
+            : fechaMinima;
 
     const [formData, setFormData] =
         useState({
@@ -479,7 +482,7 @@ function ReservationForm({
                                                 name="fecha"
                                                 value={formData.fecha}
                                                 onChange={handleChange}
-                                                min={fechaMinima}
+                                                min={fechaMinimaFormulario}
                                                 required
                                             />
 

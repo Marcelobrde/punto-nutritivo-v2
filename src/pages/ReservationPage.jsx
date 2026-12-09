@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
-import ReservationForm from "../components/ReservationForm";
-
+import ReservationForm from "../components/reservations/ReservationForm";
 function ReservationPage() {
 
     return (

@@ -6,7 +6,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import jest from "eslint-plugin-jest";
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist','coverage']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
