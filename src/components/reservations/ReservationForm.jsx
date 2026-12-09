@@ -9,6 +9,7 @@ import {
 import useWeather from "../../hooks/useWeather";
 import WeatherCard from "../weather/WeatherCard";
 import {obtenerFechaManana} from "../../utils/dateUtils";
+import ReservationAvailability from "./ReservationAvailability";
 
 function ReservationForm({
     modoAdmin = false,
@@ -359,93 +360,13 @@ function ReservationForm({
 
                         <div className="card-body p-4">
 
-                            <div className="alert alert-success">
-
-                                <h5>
-                                    Disponibilidad
-                                </h5>
-
-                                <p className="mb-2">
-                                    Horario de atención:
-                                    13:00 - 21:00
-                                </p>
-
-                                <p className="mb-2">
-                                    Duración por reserva:
-                                    2 horas
-                                </p>
-
-                                <p className="mb-3">
-                                    Última reserva posible:
-                                    19:00
-                                </p>
-
-                                {
-                                    horariosDisponibles.length > 0 && (
-
-                                        <>
-
-                                            <hr />
-
-                                            <strong>
-
-                                                Horarios disponibles para
-
-                                                {" "}
-
-                                                {formData.personas}
-
-                                                {" "}
-
-                                                {
-                                                    formData.personas === "1"
-                                                        ? "persona"
-                                                        : "personas"
-                                        }:
-
-                                            </strong>
-
-                                            <div className="mt-2">
-
-                                                {
-                                                    horariosDisponibles.map(
-                                                        horario => (
-
-                                                            <span
-                                                                key={horario}
-                                                                className="badge bg-success me-2 mb-2"
-                                                            >
-                                                                {horario}
-                                                            </span>
-
-                                                        )
-                                                    )
-                                                }
-
-                                            </div>
-
-                                        </>
-
-                                    )
+                            <ReservationAvailability
+                                fecha={formData.fecha}
+                                personas={formData.personas}
+                                horariosDisponibles={
+                                    horariosDisponibles
                                 }
-
-                                {
-                                    formData.fecha &&
-                                    formData.personas &&
-                                    horariosDisponibles.length === 0 && (
-
-                                        <div className="alert alert-warning mt-3 mb-0">
-
-                                            No existen horarios disponibles para
-                                            la fecha y cantidad de personas
-                                            seleccionadas.
-
-                                        </div>
-
-                                    )
-                                }
-
-                            </div>
+                            />
 
                             <form onSubmit={handleSubmit}>
 
